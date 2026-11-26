@@ -6,9 +6,21 @@
 
 An audiobook player for the PSP and the PS Vita. It plays DRM-free `.m4b` audiobooks with their chapters, covers and details, and remembers your place in every book.
 
-> **0.8.0-alpha — first community test release.** I've tested it on a small set of devices; your feedback will help establish compatibility. The app is closed source and free to use. The optional PSP kernel module is open source, in [`kernel/`](kernel/). See [Source code](#source-code).
+> **0.9.0-alpha — playback speed**, on the PSP and the PS Vita.
+>
+> **This is an alpha.** I've tested it on a small set of devices; your feedback will help establish compatibility. The app is closed source and free to use. The optional PSP kernel module is open source, in [`kernel/`](kernel/). See [Source code](#source-code).
 
 **[Downloads](https://github.com/hm4rkus/PSPoken-release/releases) · [Installation](#installing) · [Controls](#controls) · [Optional PSP features](#optional-psp-kernel-module)**
+
+---
+
+## Support
+
+Enjoying PSPoken? You can thank me with a coffee.
+
+<a href="https://buymeacoffee.com/hm4rkus"><img src="https://cdn.buymeacoffee.com/buttons/v2/default-yellow.png" alt="Buy me a coffee" height="40"></a>
+
+---
 
 ## Interface in motion
 
@@ -25,6 +37,7 @@ Previewing backgrounds and colors:
 - **Pick up where you stopped** in every book.
 - **Browse by cover, author or series**, with sorting and progress at a glance.
 - **Chapters and time remaining**, with adjustable skips and scrubbing.
+- **Playback speed for each book**, from ×0.05 to ×3.00, without changing the voice's pitch.
 - **Keep listening while you browse** your library.
 - **Pocket listening** with locked buttons and lower PSP CPU clocks while dark.
 - **Your look:** two backgrounds, 40 color pairs and three text sizes.
@@ -176,6 +189,7 @@ If your console is set to confirm with ○, PSPoken follows: × and ○ swap.
 | L / R (tap) | Skip back / forward (30 s, or the Skip interval in Settings) |
 | L / R (hold) | Scrub back / forward, landing where you let go |
 | ◀ / ▶ | Previous / next chapter (◀ goes to the start of the chapter first) |
+| ↑ / ↓ | Faster / slower, in steps of 0.05 (hold to keep going) |
 | □ | Chapter list |
 | △ | The book's options |
 | ○ | Back to the library (the book keeps playing) |
@@ -184,6 +198,8 @@ If your console is set to confirm with ○, PSPoken follows: × and ○ swap.
 **Volume:** the console’s own volume buttons.
 
 **Headphone controls:** on the PSP Go and PS Vita, compatible Bluetooth headphones can use one tap for play / pause, two to skip forward, three to skip back. The gesture depends on your headphones; PSPoken responds to their play / pause, next and previous commands. Sony’s wired remote has separate play / pause and skip buttons. Skips use your selected interval.
+
+**Playback speed:** each book keeps its own, ×1.00 until you change it. Set it in the player with ↑ / ↓. The time left shown for the book is the listening time at its speed; the chapter times and skips stay in the book's own time.
 
 **Book information:** use △ → Information; scroll long details with the d-pad or analog stick.
 
@@ -208,7 +224,7 @@ SELECT in the library opens Settings:
 
 ## Your data
 
-- **PSP:** in the app's folder, `PSP/GAME/PSPoken/`: your settings (`settings.txt`), your place in each book (`progress.txt`), the library's cache (`library.cache`) and the covers (`covers/`). Deleting `progress.txt` starts every book over.
+- **PSP:** in the app's folder, `PSP/GAME/PSPoken/`: your settings (`settings.txt`), your place in each book (`progress.txt`), each book's speed (`book_settings.txt`), the library's cache (`library.cache`) and the covers (`covers/`). Deleting `progress.txt` starts every book over.
 - **PS Vita:** the same files, in `ux0:data/PSPoken/`.
 
 Playback works offline: no account, downloads or streaming.
